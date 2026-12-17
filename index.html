@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLUM Studio</title>
+<meta name="description" content="LLUM Studio: lighting design e controle de iluminação em São Paulo, conduzido por Gabi Mota. Projetos de luz do conceito à cena pronta para revendas, integradores e arquitetos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a1a1a;--bg2:#1e1e1e;--deep:#111;--ink:#f4f1ec;--soft:#cfc9c0;--mute:#a19c94;--dim:#6f6b65;--line:#34322f;--paper:#cfcfcd;--warm:#f29a3d;--warm2:#ffd8a6;--orb:#f29a3d;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:300;margin:0;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(34px,4.4vw,56px)}
+p{margin:0}
+.band{position:relative;padding:clamp(90px,11vw,150px) max(6vw,20px)}
+.in{max-width:1240px;margin:0 auto;position:relative}
+.ey{font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin:0 0 24px;color:var(--soft)}
+.g{color:var(--mute)}
+.lead{color:var(--soft);font-size:clamp(17px,1.4vw,19px);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:16px;min-height:52px;padding:0 32px;border:1px solid #ffffff99;color:var(--ink);background:transparent;font:400 13px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s}
+.btn:hover{background:#ffffff12;border-color:#fff}
+.btn::after{content:"›";font-size:22px;line-height:0;letter-spacing:0;transition:transform .25s}
+.btn:hover::after{transform:translateX(4px)}
+.lk{display:inline-flex;gap:8px;color:var(--soft);font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #ffffff44;padding-bottom:4px}
+.lk::after{content:"›"}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+.js .rv{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1s ease,transform 1s ease,filter 1s ease}
+.js .rv.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.12s!important}.d2{transition-delay:.24s!important}.d3{transition-delay:.36s!important}.d4{transition-delay:.48s!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{background:#121212;color:#d8d3cb;font-size:13px;letter-spacing:.04em;text-align:center;padding:9px 16px;position:relative;z-index:21}
+.bar span{color:#5e5a55;margin:0 12px}
+.top{position:fixed;left:0;right:0;top:36px;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;padding:8px max(6vw,20px);pointer-events:none;transition:top .3s}
+.top.up{top:0}
+.top>*{pointer-events:auto}
+.top .logo img{height:24px;display:block;margin-top:24px}
+.orbw{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;color:var(--mute);font:400 11px Inter,sans-serif;letter-spacing:.24em;padding:0}
+.orb{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#fff6ea 0,var(--orb) 30%,color-mix(in srgb,var(--orb) 35%,transparent) 55%,transparent 70%);transition:background .8s;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08);filter:brightness(1.15)}}
+.dots{position:fixed;right:max(2.2vw,12px);top:50%;transform:translateY(-50%);z-index:15;display:grid;gap:20px}
+.dots a{display:flex;align-items:center;justify-content:flex-end;gap:12px;text-decoration:none;height:8px}
+.dots a i{width:7px;height:7px;border-radius:50%;background:#8a8580;transition:transform .3s,background .3s;flex:none}
+.dots a span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);opacity:0;transition:opacity .3s;white-space:nowrap}
+.dots a:hover span{opacity:1}
+.dots a.on i{background:#fff;transform:scale(1.8);box-shadow:0 0 10px #fff8}
+@media(max-width:760px){.dots{display:none}.orb{width:58px;height:58px}.bar{font-size:12px}}
+</style>
+<div class="bar">LLUM Studio · luz e controle<span>|</span>Projetos para revendas, integradores e arquitetos em todo o Brasil.</div>
+<header class="top" id="top">
+  <a class="logo" href="#inicio" aria-label="LLUM, início"><img src="img/logo-branco.png" alt="LLUM"></a>
+  <button class="orbw" id="orb" aria-label="Abrir menu" aria-expanded="false"><span class="orb"></span>MENU</button>
+</header>
+<nav class="dots" id="dots" aria-label="Seções"></nav>
+
+<style>
+.menu{position:fixed;inset:0;z-index:40;background:#cdccca;color:#1a1a1a;display:flex;flex-direction:column;padding:24px max(6vw,20px) 28px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;overflow:auto}
+.menu.on{opacity:1;visibility:visible}
+.mh{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #9e9c98}
+.mh img{height:20px}
+.mh button{background:none;border:0;font:400 11px Inter,sans-serif;letter-spacing:.24em;color:#3a3835;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:44px}
+.mh button b{font-size:24px;font-weight:300}
+.mb{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);flex:1;padding-top:44px}
+.ml{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#55524d;margin-bottom:18px}
+.mn a{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1fr) 24px;gap:16px;align-items:center;padding:24px 0;border-top:1px solid #a9a7a3;color:#1a1a1a;text-decoration:none}
+.mn a:last-child{border-bottom:1px solid #a9a7a3}
+.mn small{font-size:11px;color:#6b6863;letter-spacing:.1em}
+.mn strong{font-weight:300;font-size:clamp(28px,3.4vw,44px);transition:transform .3s}
+.mn a:hover strong{transform:translateX(8px)}
+.mn em{font-style:normal;color:#55524d;font-size:15px}
+.mn a::after{content:"↗";color:#55524d}
+.ms{display:flex;gap:16px;flex-wrap:wrap;margin-top:40px}
+.ms a{flex:1 1 220px;display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:0 18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:#1a1a1a;border:1px solid #8f8d89}
+.ms a:first-child{background:#111;color:#f4f1ec;border-color:#111}
+.mr{border-left:1px solid #a9a7a3;padding-left:clamp(20px,3vw,40px)}
+.mr a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #a9a7a3;color:#1a1a1a;text-decoration:none;font-size:18px}
+.mr div{margin-bottom:34px}
+.mf{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #9e9c98;padding-top:20px;margin-top:30px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#55524d}
+@media(max-width:860px){.mb{grid-template-columns:minmax(0,1fr)}.mr{border-left:0;padding-left:0}.mn a{grid-template-columns:40px minmax(0,1fr) 20px}.mn em{display:none}}
+</style>
+<div class="menu" id="menu" role="dialog" aria-label="Navegação do site" aria-modal="true">
+  <div class="mh"><img src="img/logo-preto.png" alt="LLUM"><button id="mclose">NAVEGAÇÃO <b>×</b></button></div>
+  <div class="mb">
+    <div>
+      <div class="ml">Principal</div>
+      <nav class="mn">
+        <a href="#projetos"><small>01</small><strong>Projetos</strong><em>Obras e estudos no Brasil e na Europa.</em></a>
+        <a href="#metodo"><small>02</small><strong>O método</strong><em>Do briefing à cena pronta.</em></a>
+        <a href="#servicos"><small>03</small><strong>Serviços</strong><em>Quatro formatos fechados.</em></a>
+        <a href="#sobre"><small>04</small><strong>Gabi Mota</strong><em>Quem conduz o estúdio.</em></a>
+      </nav>
+      <div class="ml" style="margin-top:44px">Começar</div>
+      <div class="ms"><a href="#briefing">Enviar briefing <span>→</span></a><a href="https://wa.me/5511911061997">WhatsApp <span>→</span></a></div>
+    </div>
+    <aside class="mr">
+      <div><div class="ml">Mais</div><a href="#cenas">Cenas <span>→</span></a><a href="#principios">Princípios <span>→</span></a><a href="#trajetoria">Trajetória <span>→</span></a></div>
+      <div><div class="ml">Direto</div><p style="font-size:18px">(11) 91106-1997</p></div>
+      <div><div class="ml">Siga</div><a href="https://instagram.com/llum.lab">Instagram <span>→</span></a><a href="https://www.linkedin.com/in/gabriela-mota-90a7b8154/" target="_blank" rel="noopener">LinkedIn <span>→</span></a></div>
+    </aside>
+  </div>
+  <div class="mf"><span>Luz que se comporta.</span><span>© <span class="yr"></span> LLUM Studio</span></div>
+</div>
+
+<style>
+.hero{min-height:100vh;display:flex;align-items:center;background:#0d0d0d;overflow:hidden;padding-top:140px}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.8s ease,transform 8s linear}
+.slides img.on{opacity:.62;transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0d0d0dee 0,#0d0d0d99 45%,#0d0d0d22 100%),linear-gradient(0deg,#0d0d0d 0,transparent 30%)}
+.hero .in{z-index:2;width:100%}
+.hero h1{font-size:clamp(46px,7.2vw,96px);max-width:12ch;margin-bottom:34px}
+.hero .lead{color:#e2ddd5;margin-bottom:22px}
+.hero .tag{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:46px}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+.prog{position:absolute;z-index:2;right:max(6vw,20px);bottom:42px;display:flex;gap:8px;align-items:center}
+.prog button{width:22px;height:20px;background:none;border:0;padding:0;cursor:pointer;position:relative}
+.prog button::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:#ffffff44}
+.prog button.on{width:34px}
+.prog button.on::after{content:"";position:absolute;left:0;top:9px;height:2px;background:#fff;animation:fill 6s linear forwards}
+@keyframes fill{from{width:0}to{width:100%}}
+.cap{position:absolute;z-index:2;left:max(6vw,20px);bottom:40px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.down{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);background:none;border:0;color:#fff9;font-size:22px;cursor:pointer;animation:bob 2.4s ease-in-out infinite;min-width:44px;min-height:44px}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+@media(max-width:700px){.cap{display:none}}
+</style>
+<section class="band hero" id="inicio" data-n="Início" data-orb="#f29a3d">
+  <div class="slides" id="slides"></div>
+  <div class="in">
+    <h1 class="rv">Luz que se comporta. <span class="g">Do conceito à cena pronta.</span></h1>
+    <p class="lead rv d1">A LLUM desenha a luz, escolhe as luminárias e define as cenas no mesmo projeto, para que a luz pensada seja a luz que fica no ambiente.</p>
+    <p class="tag rv d2">Conceito. Luminotécnico. Cenas. Entrega. Um só projeto.</p>
+    <div class="cta rv d3"><a class="btn" href="#briefing">Enviar briefing</a><a class="btn" href="#metodo">Conhecer o método</a></div>
+  </div>
+  <div class="cap" id="cap"></div>
+  <div class="prog" id="prog" aria-label="Fotos"></div>
+  <button class="down" aria-label="Ir para a próxima seção" onclick="document.getElementById('fazemos').scrollIntoView()">⌄</button>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(30px,6vw,90px)}
+.two>div:last-child{border-left:1px solid var(--line);padding-left:clamp(24px,4vw,60px)}
+.two h2{margin-bottom:34px}
+.two .lead{margin-bottom:18px}
+.nl{list-style:none;padding:0;margin:44px 0 0}
+.nl li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:20px 0;border-bottom:1px solid var(--line)}
+.nl small{font-size:12px;letter-spacing:.2em;color:var(--dim);padding-top:4px}
+.nl b{font-weight:400;display:block;margin-bottom:4px}
+.nl span{color:var(--mute);font-size:16px}
+.big{font-size:clamp(22px,2vw,26px);line-height:1.3;margin-bottom:44px}
+.sm{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+.pl{color:var(--soft);line-height:1.9}
+.pl i{font-style:normal;color:#5e5a55;margin:0 8px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.two>div:last-child{border-left:0;padding-left:0}}
+</style>
+<section class="band" id="fazemos" data-n="O que fazemos" data-orb="#e8e2d8">
+  <div class="in two">
+    <div>
+      <p class="ey rv">O que fazemos</p>
+      <h2 class="rv d1">Lighting design, do primeiro conceito à cena programada.</h2>
+      <p class="lead rv d2">Projetos de luz raramente falham num ponto só. Falham entre o desenho, a escolha do produto, as cenas e a obra.</p>
+      <p class="lead rv d2">A LLUM cuida da luz de ponta a ponta no papel: autoria do projeto, especificação coerente, lógica de cenas e uma entrega que a revenda consegue instalar e programar.</p>
+      <ul class="nl" id="fazl"></ul>
+    </div>
+    <div class="rv d2">
+      <p class="big">10+ anos.<br>Entre Brasil e Europa.</p>
+      <p class="sm">Onde já projetou</p>
+      <p class="pl" style="margin-bottom:40px">São Paulo<i>·</i>Rio de Janeiro<i>·</i>Barcelona<i>·</i>Andorra<i>·</i>Ibiza<i>·</i>Portugal</p>
+      <p class="sm">Tipos de projeto</p>
+      <p class="pl">Residencial alto padrão<i>·</i>Comercial<i>·</i>Gastronomia<i>·</i>Corporativo<i>·</i>Showroom<i>·</i>Paisagismo e fachada</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.prob{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.prob p+p{margin-top:20px}
+.prob blockquote{margin:30px 0 0;border-left:1px solid #ffffff55;padding-left:22px;color:var(--ink)}
+.dg{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;justify-self:center}
+.dg svg{width:100%;height:100%;overflow:visible}
+.dg .nd{fill:#fff;filter:drop-shadow(0 0 8px #fff)}
+.dg text{fill:#cfc9c0;font:400 12px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.dg .nm{fill:#6f6b65}
+.dg .cn{stroke:#ffffff55;stroke-width:1.4;stroke-dasharray:4 7;animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-44}}
+.dg .gap{fill:#f29a3d;filter:drop-shadow(0 0 10px #f29a3d)}
+.fl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--warm2);white-space:nowrap;transition:opacity .6s}
+@media(max-width:860px){.prob{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="problema" data-n="O problema" data-orb="#ffffff" style="background:radial-gradient(ellipse at 70% 50%,#262422 0,#1a1a1a 60%)">
+  <div class="in prob">
+    <div>
+      <p class="ey rv">01 · O problema</p>
+      <h2 class="rv d1" style="margin-bottom:34px">Seu projeto merece <span class="g">uma luz só.</span></h2>
+      <p class="lead rv d2">A luz de um projeto costuma passar por muitas mãos: quem desenha, quem vende a luminária, quem especifica o controle e quem instala, cada um com um escopo diferente.</p>
+      <p class="lead rv d2">Quando essas partes não conversam, aparecem luminárias que não dimerizam bem, cenas que ninguém usa e retrabalho na obra.</p>
+      <blockquote class="rv d3">A LLUM existe para alinhar desenho, especificação e cenas em torno do que o projeto precisa. Um processo, um responsável pela luz.</blockquote>
+    </div>
+    <div class="dg rv d2" aria-label="Diagrama: projeto de luz, escolha de produto, cenas e instalação ligados por conexões que se rompem">
+      <svg viewBox="0 0 400 400">
+        <line class="cn" x1="90" y1="110" x2="185" y2="110"/><line class="cn" x1="215" y1="110" x2="310" y2="110"/>
+        <line class="cn" x1="90" y1="110" x2="90" y2="185"/><line class="cn" x1="90" y1="215" x2="90" y2="290"/>
+        <line class="cn" x1="310" y1="110" x2="310" y2="185"/><line class="cn" x1="310" y1="215" x2="310" y2="290"/>
+        <line class="cn" x1="90" y1="290" x2="185" y2="290"/><line class="cn" x1="215" y1="290" x2="310" y2="290"/>
+        <circle class="gap" cx="200" cy="110" r="3"/><circle class="gap" cx="90" cy="200" r="3"/><circle class="gap" cx="310" cy="200" r="3"/><circle class="gap" cx="200" cy="290" r="3"/>
+        <circle class="nd" cx="90" cy="110" r="6"/><circle class="nd" cx="310" cy="110" r="6"/><circle class="nd" cx="90" cy="290" r="6"/><circle class="nd" cx="310" cy="290" r="6"/>
+        <text class="nm" x="90" y="80" text-anchor="middle">01</text><text x="90" y="62" text-anchor="middle">Desenho</text>
+        <text class="nm" x="310" y="80" text-anchor="middle">02</text><text x="310" y="62" text-anchor="middle">Produto</text>
+        <text class="nm" x="90" y="322" text-anchor="middle">03</text><text x="90" y="342" text-anchor="middle">Cenas</text>
+        <text class="nm" x="310" y="322" text-anchor="middle">04</text><text x="310" y="342" text-anchor="middle">Obra</text>
+      </svg>
+      <div class="fl" id="fl">Intenção perdida</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sys{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px)}
+.sys .lead{margin:30px 0}
+.sys blockquote{margin:0 0 40px;border-left:1px solid #ffffff44;padding-left:20px;font-style:italic;color:var(--mute)}
+.sl{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin-bottom:30px;display:flex;justify-content:space-between}
+.spine{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
+.spine::before{content:"";position:absolute;left:3px;top:6px;bottom:6px;width:1px;background:#ffffff22}
+.spine::after{content:"";position:absolute;left:3px;top:6px;width:1px;height:var(--p,0%);background:linear-gradient(#fff,#ffd8a6);box-shadow:0 0 8px #ffd8a6;transition:height .2s}
+.spine li{padding:0 0 42px;position:relative;opacity:.28;transition:opacity .6s}
+.spine li.lit{opacity:1}
+.spine li::before{content:"";position:absolute;left:-35px;top:8px;width:9px;height:9px;border-radius:50%;background:#77736d;transition:background .5s,box-shadow .5s}
+.spine li.lit::before{background:#fff;box-shadow:0 0 12px #ffd8a6}
+.spine small{font-size:11px;letter-spacing:.2em;color:var(--dim);margin-right:14px}
+.spine h3{display:inline;font-size:21px}
+.spine p{margin-top:8px;color:var(--soft);font-size:16px}
+.spine em{display:block;margin-top:4px;color:var(--dim);font-style:normal;font-size:15px}
+.fin{margin-top:30px;font-size:clamp(22px,2.4vw,30px);color:var(--mute)}
+.fin span{color:var(--ink)}
+@media(max-width:860px){.sys{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="metodo" data-n="O método" data-orb="#f29a3d" style="background:var(--bg2)">
+  <div class="in sys">
+    <div style="position:sticky;top:140px;align-self:start">
+      <p class="ey rv">02 · O método LLUM</p>
+      <h2 class="rv d1">Um fio contínuo, <span class="g">do briefing à cena.</span></h2>
+      <p class="lead rv d2">Cada etapa toma uma decisão que a próxima precisa levar adiante. A intenção que sai da mesa de desenho é a mesma que chega ao teclado da parede.</p>
+      <blockquote class="rv d2">Uma luz, protegida do conceito à entrega.</blockquote>
+      <a class="btn rv d3" href="#servicos">Ver os serviços</a>
+    </div>
+    <div>
+      <div class="sl"><span>Arquitetura do projeto</span><span>Contínuo</span></div>
+      <ol class="spine" id="spine"></ol>
+      <p class="fin">Uma luz só.<br><span>Uma entrega só.</span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.val .lead{margin-top:30px}
+.v3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:80px}
+.v3 div{border-left:1px solid var(--line);padding:0 clamp(16px,3vw,40px)}
+.v3 small{font-size:12px;letter-spacing:.2em;color:var(--dim)}
+.v3 h3{font-size:24px;margin:14px 0 16px}
+.v3 p{color:var(--mute);font-size:16px;max-width:28ch}
+@media(max-width:760px){.v3{grid-template-columns:minmax(0,1fr);gap:40px}}
+</style>
+<section class="band val" id="valor" data-n="O valor" data-orb="#e8e2d8">
+  <div class="in">
+    <p class="ey rv">O valor</p>
+    <h2 class="rv d1" style="max-width:20ch">O que um projeto de luz integrado entrega.</h2>
+    <p class="lead rv d2">Quando desenho, produto e cenas andam juntos, a luz deixa de ser um risco na obra e passa a valorizar o projeto.</p>
+    <div class="v3">
+      <div class="rv d1"><small>01</small><h3>Luz melhor</h3><p>Luz pensada para o uso real do espaço, da manhã clara à noite tranquila.</p></div>
+      <div class="rv d2"><small>02</small><h3>Espaços melhores</h3><p>Luz que reforça a arquitetura, os materiais e a atmosfera.</p></div>
+      <div class="rv d3"><small>03</small><h3>Entregas mais seguras</h3><p>Revenda e instalador recebem um projeto claro, com menos dúvidas e menos retrabalho.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.wh .lead{margin:22px 0 26px}
+.cnt{display:flex;align-items:center;gap:22px;font-size:14px;letter-spacing:.2em;color:var(--mute)}
+.cnt b{color:var(--ink);font-weight:400}
+.ar{width:52px;height:52px;border-radius:50%;border:1px solid #ffffff55;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.ar:disabled{opacity:.3;cursor:default}
+.track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.track::-webkit-scrollbar{display:none}
+.pc{flex:0 0 min(84vw,360px);scroll-snap-align:start;color:inherit;text-decoration:none}
+.pc .im{position:relative;aspect-ratio:3/4;overflow:hidden}
+.pc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease;display:block}
+.pc:hover img{transform:scale(1.05)}
+.pc .im span{position:absolute;left:18px;top:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px #000}
+.pc .im::after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,#1a1a1aee)}
+.pc small{display:block;margin-top:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.pc h3{font-size:24px;margin:10px 0 6px}
+.pc em{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.pc p{color:var(--mute);font-size:15px}
+.tabs2{display:flex;gap:8px;margin-top:34px}
+.tabs2 button{width:26px;height:20px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.tabs2 button::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:#ffffff33}
+.tabs2 button.on::before{background:#fff}
+</style>
+<section class="band" id="projetos" data-n="Projetos" data-orb="#ffffff">
+  <div class="in">
+    <div class="wh">
+      <div>
+        <p class="ey rv">Onde a luz já foi desenhada</p>
+        <h2 class="rv d1">Um método.<br><span class="g">Muitos ambientes.</span></h2>
+        <p class="lead rv d2">A LLUM adapta a luz a cada tipo de espaço mantendo a mesma promessa: a intenção protegida do conceito à entrega.</p>
+      </div>
+      <div class="cnt rv d2"><span><b id="ci">01</b> / <span id="ct">07</span></span><button class="ar" id="prev" aria-label="Projeto anterior">‹</button><button class="ar" id="next" aria-label="Próximo projeto">›</button></div>
+    </div>
+    <div class="track" id="track" role="region" aria-label="Projetos, rolagem lateral" tabindex="0"></div>
+    <div class="tabs2" id="tabs2"></div>
+  </div>
+</section>
+
+<style>
+.lab{background:#0c0c0c;overflow:hidden;text-align:center;min-height:100vh;display:flex;align-items:center}
+.lab .spots{position:absolute;inset:0;pointer-events:none}
+.lab .sp{position:absolute;top:0;width:2px;height:2px}
+.lab .sp::before{content:"";position:absolute;left:-5px;top:110px;width:12px;height:5px;border-radius:50%;background:#e7e2da;box-shadow:0 0 12px #fff}
+.lab .sp::after{content:"";position:absolute;left:-150px;top:115px;width:300px;height:78vh;background:linear-gradient(#ffd8a630,transparent 85%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);opacity:0;transition:opacity 1.6s ease}
+.lab .pool{position:absolute;bottom:13vh;width:260px;height:44px;margin-left:-130px;border-radius:50%;background:radial-gradient(#fff6e6cc,#f29a3d33 50%,transparent 70%);opacity:0;transition:opacity 1.6s ease .4s}
+.lab.lit .sp::after,.lab.lit .pool{opacity:1}
+.lab .in{z-index:2}
+.lab h2{max-width:18ch;margin:0 auto 26px}
+.lab .lead{margin:0 auto 34px}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:1px solid var(--line);background:#141414;text-align:left;margin-top:60px}
+.scene img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:opacity .5s}
+.scene>div{padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;justify-content:center}
+.scene small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.scene h3{font-size:clamp(28px,3vw,40px);margin:12px 0}
+.scene p{color:var(--soft);margin-bottom:24px;font-size:16px}
+.mc{font-size:12px;color:var(--dim);padding:12px 16px;line-height:1.5}
+.rooms{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.rooms button{background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;color:var(--mute);font:400 12px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:10px 0;min-height:44px;cursor:pointer}
+.rooms button[aria-selected=true]{color:var(--ink);border-color:var(--warm)}
+.pz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;text-align:left}
+.pz figure{margin:0;background:#fff}
+.pz img{display:block;width:100%;height:auto}
+.pz figcaption{background:#141414;color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:12px 0}
+.pzt{text-align:left;color:var(--soft);font-size:16px;max-width:60ch;margin-top:40px}
+@media(max-width:600px){.pz{grid-template-columns:minmax(0,1fr)}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.scn button{min-height:50px;background:transparent;border:1px solid var(--line);color:var(--mute);font:400 12px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0 14px}
+.scn button::before{content:"";width:8px;height:8px;border-radius:50%;background:#55524d;transition:all .3s}
+.scn button[aria-selected=true]{color:var(--ink);border-color:var(--warm)}
+.scn button[aria-selected=true]::before{background:var(--warm);box-shadow:0 0 10px var(--warm)}
+@media(max-width:860px){.scene{grid-template-columns:minmax(0,1fr)}.lab .sp:nth-child(n+3){display:none}}
+</style>
+<section class="band lab" id="cenas" data-n="Cenas" data-orb="#ffd8a6">
+  <div class="spots"><span class="sp" style="left:25%"></span><span class="sp" style="left:50%"></span><span class="sp" style="left:75%"></span><span class="pool" style="left:25%"></span><span class="pool" style="left:50%"></span><span class="pool" style="left:75%"></span></div>
+  <div class="in">
+    <p class="ey rv">Luz que se comporta</p>
+    <h2 class="rv d1">A luz é desenhada no papel.<br><span class="g">A LLUM desenha como ela vai ser usada.</span></h2>
+    <p class="lead rv d2">Cada ambiente ganha cenas pensadas junto com o layout. A mesma sala muda de função com um toque no teclado.</p>
+    <div class="scene rv d3">
+      <figure style="margin:0"><img id="sc" src="img/cbt3d/jantar_3d_principal.jpg" alt="Sala de jantar da Residência CBT, cena Principal"><figcaption class="mc">Maquete 3D com a luz de cada cena. Volumes simplificados, sem acabamentos: a imagem mostra onde a luz chega, não a decoração final.</figcaption></figure>
+      <div><small>Residência CBT · Pavilhão Social · 2025</small><h3 id="rt">Sala de jantar</h3><p id="rd">Quatro cenas num teclado só, prontas para a revenda programar.</p><div class="rooms" role="tablist" aria-label="Ambiente" id="rooms"></div><div class="scn" role="tablist" aria-label="Cena" id="scn"></div></div>
+    </div>
+    <p class="pzt rv">Do desenho à cena: cada teclado nasce de uma planta com a mancha de luz de cada cena. Valores de iluminância são estimativas de projeto.</p>
+    <div class="pz rv"><figure><img src="img/cbt3d/planta_jantar_off.jpg" alt="Planta da sala de jantar e bar, luz apagada" loading="lazy"><figcaption>Planta · apagado</figcaption></figure><figure><img src="img/cbt3d/planta_jantar_s0.jpg" alt="Planta da sala de jantar e bar com a mancha de luz da cena" loading="lazy"><figcaption>Planta · mancha de luz da cena</figcaption></figure></div>
+  </div>
+</section>
+
+<style>
+.dv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);border:1px solid var(--line);padding:clamp(24px,4vw,56px);margin-top:28px;background:#1d1d1d}
+.dv figure{margin:0;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.dv figure img{width:100%;height:auto;display:block}
+.dv figcaption{font-size:11px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.dv h3{font-size:clamp(32px,3.6vw,46px);margin:14px 0 18px}
+.dv .d{color:var(--soft);margin-bottom:28px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cols b{display:block;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.cols ul{list-style:none;margin:0;padding:0;color:var(--soft);font-size:15px}
+.cols li{margin-bottom:9px}
+.q{margin-top:28px;border-left:1px solid var(--mute);padding-left:16px;font-style:italic;color:var(--soft);font-size:15px}
+.tt{margin-top:20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--warm2)}
+@media(max-width:860px){.dv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="servicos" data-n="Serviços" data-orb="#f29a3d" style="background:var(--bg2)">
+  <div class="in">
+    <p class="ey rv">Serviço a serviço</p>
+    <h2 class="rv d1">Quatro serviços, <span class="g">uma mesma lógica.</span></h2>
+    <div id="deep" style="margin-top:40px"></div>
+    <p class="q rv" style="margin-top:44px">A LLUM não executa obra, não vende produto, não recebe comissão ou RT de fornecedor e atende sempre junto de uma revenda ou de um arquiteto.</p>
+  </div>
+</section>
+
+<style>
+.ab{min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#0d0d0d;text-align:center}
+.ab .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.5;filter:grayscale(1)}
+.ab::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 50%,#0d0d0d55,#0d0d0dee 75%)}
+.ab .in{z-index:2}
+.ab h2{font-size:clamp(42px,6vw,80px);margin:0 auto 30px;max-width:14ch}
+.ab .lead{margin:0 auto 18px;color:#e2ddd5}
+.ab .s{font-size:15px;color:var(--mute);max-width:52ch;margin:0 auto}
+.ab .ln{position:absolute;z-index:2;left:50%;bottom:0;width:1px;height:70px;background:linear-gradient(transparent,#fff8)}
+</style>
+<section class="band ab" id="sobre" data-n="Gabi Mota" data-orb="#ffffff">
+  <img class="ph" src="img/p/gabi.jpg" alt="Gabi Mota em meio a luz e névoa num evento">
+  <div class="in">
+    <p class="ey rv">Quem conduz o estúdio</p>
+    <h2 class="rv d1">Projetar luz é projetar presença.</h2>
+    <p class="lead rv d2">A luz não é complemento, é essência. Ela organiza o espaço, guia a percepção, afeta o bem-estar e revela intenções. Quando aliada ao controle, ganha precisão e fluidez.</p>
+    <p class="s rv d3">Gabi Mota · lighting designer e especialista em controle de iluminação · São Paulo</p>
+  </div>
+  <span class="ln"></span>
+</section>
+
+<style>
+.fo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:start}
+.fo .ph2{position:relative;overflow:hidden}
+.fo .ph2 img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:60% 30%;filter:grayscale(1);display:block}
+.fo h3{font-size:clamp(30px,3vw,40px)}
+.fo .role{color:var(--mute);margin:8px 0 26px}
+.fo .bio p{color:var(--soft);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{border:1px solid var(--line);padding:7px 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.fo blockquote{margin:30px 0 0;border-left:1px solid #ffffff55;padding-left:20px;font-size:20px;line-height:1.5}
+@media(max-width:860px){.fo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="gabi" data-n="Origem" data-orb="#e8e2d8">
+  <div class="in fo">
+    <div class="ph2 rv"><img src="img/p/gabi.jpg" alt="Retrato em preto e branco de Gabi Mota"></div>
+    <div>
+      <p class="ey rv">Origem</p>
+      <h3 class="rv d1">Gabi Mota</h3>
+      <p class="role rv d1">Lighting design, controle de iluminação, luz integrativa e bem-estar.</p>
+      <div class="bio rv d2">
+        <p>Formada em 2012, começou em escritórios multidisciplinares de projetos residenciais e corporativos, sempre com a luz como elemento central do projeto.</p>
+        <p>Na Espanha, em Andorra e em Portugal, desenvolveu projetos executivos completos com ênfase em controle de iluminação e acompanhou obras de alto padrão. Foi ali que a luz virou linguagem: comportamento, ritmo e memória.</p>
+        <p>De volta ao Brasil, assumiu projetos autorais e passou a trabalhar ao lado de integradores e arquitetos. Desde 2021 atua em produto e treinamentos técnicos de controle de iluminação na AVGroup, formando profissionais do setor em palestras e eventos.</p>
+        <p>A LLUM reúne essa trajetória num estúdio: projeto de luz com técnica, sensibilidade e foco em quem vive o espaço.</p>
+      </div>
+      <div class="chips rv d3"><span>Lighting design</span><span>Controle de iluminação</span><span>Luz integrativa</span><span>DIALux</span><span>Lutron · Ketra · Lumaris</span></div>
+      <blockquote class="rv d3">“Projetos que não apenas iluminam, mas criam experiências, respeitando o contexto e valorizando a arquitetura.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<style>
+.ev{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px)}
+.tl{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
+.tl::before{content:"";position:absolute;left:3px;top:8px;bottom:8px;width:1px;background:linear-gradient(#ffffff66,#ffffff11)}
+.tl li{position:relative;padding-bottom:40px}
+.tl li::before{content:"";position:absolute;left:-35px;top:8px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px #ffd8a6}
+.tl .y{font-size:13px;letter-spacing:.2em;color:var(--warm2)}
+.tl .w{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-left:12px}
+.tl h3{font-size:22px;margin:8px 0 8px}
+.tl p{color:var(--soft);font-size:16px}
+@media(max-width:860px){.ev{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="trajetoria" data-n="Trajetória" data-orb="#f29a3d" style="background:var(--bg2)">
+  <div class="in ev">
+    <div style="position:sticky;top:140px;align-self:start">
+      <p class="ey rv">Trajetória</p>
+      <h2 class="rv d1">Experiência que se soma <span class="g">a cada projeto.</span></h2>
+      <p class="lead rv d2" style="margin-top:26px">Cada etapa acrescentou uma camada: obra, controle, luz biológica, ensino. Nada foi substituído.</p>
+    </div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<style>
+.pr{list-style:none;padding:0;margin:56px 0 0;border-top:1px solid var(--line)}
+.pr li{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
+.pr small{font-size:12px;letter-spacing:.2em;color:var(--dim);padding-top:6px}
+.pr b{font-weight:300;font-size:clamp(20px,2vw,26px)}
+.pr span{color:var(--mute);font-size:16px}
+@media(max-width:760px){.pr li{grid-template-columns:44px minmax(0,1fr)}.pr span{grid-column:2}}
+</style>
+<section class="band" id="principios" data-n="Princípios" data-orb="#ffffff">
+  <div class="in">
+    <p class="ey rv">Como a LLUM decide</p>
+    <h2 class="rv d1">Princípios que protegem a luz.</h2>
+    <ol class="pr" id="pr"></ol>
+  </div>
+</section>
+
+<style>
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:26px 0;background:#161616}
+.mq .rw{display:flex;gap:56px;width:max-content;animation:mq 40s linear infinite;font-size:clamp(18px,1.8vw,22px);color:var(--mute);white-space:nowrap}
+.mq .rw.b{animation-direction:reverse;margin-top:18px;color:var(--dim)}
+.mq i{font-style:normal;color:#55524d}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mqh{padding:60px max(6vw,20px) 30px;background:#161616}
+</style>
+<div class="mqh"><div class="in"><p class="ey" style="margin:0">Tecnologias, ferramentas e palcos presentes na trajetória</p></div></div>
+<div class="mq" aria-label="Tecnologias e eventos"><div class="rw" id="mq1"></div><div class="rw b" id="mq2"></div></div>
+
+<style>
+.vis{min-height:90vh;display:flex;align-items:center;text-align:center;background:radial-gradient(circle at 50% 50%,#2a2826 0,#1a1a1a 55%)}
+.vis::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 50%,#ffffff05 0 2px,transparent 2px 60px);animation:pulse2 8s ease-in-out infinite}
+@keyframes pulse2{50%{opacity:.4}}
+.vis h2{max-width:18ch;margin:0 auto 30px}
+.vis .lead{margin:0 auto 26px}
+.vis em{color:var(--mute)}
+</style>
+<section class="band vis" id="visao" data-n="Visão" data-orb="#ffffff">
+  <div class="in">
+    <p class="ey rv">Nossa visão</p>
+    <h2 class="rv d1">A luz deve ser tratada como parte da arquitetura, não como acabamento.</h2>
+    <p class="lead rv d2">A LLUM existe para que a luz de um projeto volte a ser coerente: uma intenção, um responsável, uma entrega, do primeiro esboço à cena programada.</p>
+    <p class="rv d3"><em>Luz melhor. Espaços melhores. Vidas melhores.</em></p>
+  </div>
+</section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.ct .lead{margin:26px 0 20px}
+.ct .note{color:var(--dim);font-size:15px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+label{display:grid;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:400}
+.full{grid-column:1/-1}
+input,select,textarea{font:300 16px Inter,sans-serif;padding:12px 0;border:0;border-bottom:1px solid #55524d;background:transparent;color:var(--ink);min-height:48px;border-radius:0;transition:border-color .3s}
+input:focus,select:focus,textarea:focus{border-color:var(--warm2)}
+select option{background:#1a1a1a}
+textarea{min-height:100px;resize:vertical}
+.ok{grid-column:1/-1;font-size:14px;color:var(--warm2);min-height:1.4em}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="briefing" data-n="Começar" data-orb="#f29a3d" style="background:#121212">
+  <div class="in ct">
+    <div>
+      <p class="ey rv">Para onde agora</p>
+      <h2 class="rv d1">Comece com a planta <span class="g">que você já tem.</span></h2>
+      <p class="lead rv d2">Chame a LLUM cedo, ou peça uma revisão do que já está especificado. A conversa continua no WhatsApp, onde você envia a planta e recebe uma proposta fechada com escopo, prazo e valor.</p>
+      <p class="note rv d2">Projetos novos, plantas em andamento, listas de luminárias, dúvidas de cenas ou revisão de escopo.</p>
+    </div>
+    <form id="f" class="rv d2">
+      <label>Nome<input id="nome" required autocomplete="name"></label>
+      <label>Empresa<input id="empresa" autocomplete="organization"></label>
+      <label>Você é<select id="perfil"><option>Revenda ou integrador</option><option>Arquiteto ou designer de interiores</option><option>Outro</option></select></label>
+      <label>Serviço<select id="servico"></select></label>
+      <label>Tipo de projeto<select id="tipo"><option>Residencial</option><option>Corporativo</option><option>Comercial</option><option>Hotelaria</option></select></label>
+      <label>Área aproximada (m²)<input id="area" inputmode="numeric"></label>
+      <label class="full">Sistema de controle previsto<input id="sistema" placeholder="Ex.: RadioRA 3, HomeWorks, ainda não definido"></label>
+      <label class="full">Sobre o projeto<textarea id="msg"></textarea></label>
+      <div class="full"><button class="btn" type="submit">Continuar no WhatsApp</button></div>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:#0f0f0f;border-top:1px solid #252321;padding:70px max(6vw,20px) 30px;color:var(--mute);font-size:15px}
+.fg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;padding-bottom:50px;border-bottom:1px solid #252321}
+.fg img{height:24px;margin-bottom:16px;display:block}
+.fn{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:flex-end;align-content:start}
+.fn a{color:var(--soft);text-decoration:none}
+.fn a:hover{color:#fff}
+.f4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding:46px 0}
+.f4 b{display:block;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.f4 p{margin-bottom:6px;color:var(--soft)}
+.f4 span{color:var(--dim)}
+.f4 a{color:var(--soft)}
+.lg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:22px;border-top:1px solid #252321;font-size:13px;color:var(--dim)}
+@media(max-width:820px){.fg{grid-template-columns:minmax(0,1fr)}.fn{justify-content:flex-start}.f4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<footer>
+  <div class="in">
+    <div class="fg"><div><img src="img/logo-branco.png" alt="LLUM"><p>Luz que se comporta.</p></div>
+      <nav class="fn"><a href="#projetos">Projetos</a><a href="#metodo">O método</a><a href="#servicos">Serviços</a><a href="#cenas">Cenas</a><a href="#sobre">Gabi Mota</a><a href="#briefing">Contato</a></nav></div>
+    <div class="f4">
+      <div><b>Estúdio</b><p>São Paulo <span>· projetos</span></p><p>Brasil <span>· atendimento remoto</span></p></div>
+      <div><b>Atende</b><p>Revendas e integradores</p><p>Escritórios de arquitetura</p></div>
+      <div><b>Contato direto</b><p><a href="https://wa.me/5511911061997">WhatsApp (11) 91106-1997</a></p></div>
+      <div><b>Siga</b><p><a href="https://instagram.com/llum.lab">Instagram</a></p><p><a href="https://www.linkedin.com/in/gabriela-mota-90a7b8154/" target="_blank" rel="noopener">LinkedIn</a></p></div>
+    </div>
+    <div class="lg"><span>© <span class="yr"></span> LLUM Studio. Todos os direitos reservados.</span><span>studiollum.com.br</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const WHATS = '5511911061997';
+const $ = i => document.getElementById(i);
+const slides = [
+  ['cbt3d/jantar_3d_principal','Residência CBT · maquete 3D'],['p/emporio-bb','Empório BB · São Paulo'],['p/apto-142','Apto 142 · São Paulo'],
+  ['p/apto-mr','Apto MR · São Paulo'],['cbt3d/estar_3d_noturna','Residência CBT · maquete 3D'],['p/la-querola','La Querola d’Ordino · Andorra']
+];
+const faz = [['Autoria do projeto','Conceito, camadas de luz, cálculo luminotécnico e documentação feitos no estúdio.'],['Especificação coerente','Luminárias, ópticas, drivers e controle resolvidos como uma estratégia só.'],['Lógica de cenas','Zonas, circuitos, cenas e teclados desenhados junto com o layout.'],['Entrega pronta','Arquivos que a revenda instala e programa sem adivinhar a intenção.']];
+const spine = [
+  ['Briefing','Planta, uso dos ambientes, estilo, sistema de controle previsto e prazo.','Saída → escopo e proposta fechada.'],
+  ['Conceito','Intenção de luz por ambiente, hierarquia e temperatura de cor.','Saída → conceito aprovado que guia o resto.'],
+  ['Estudo luminotécnico','Layout, fachos, iluminância e ofuscamento simulados no DIALux.','Saída → estudo com critérios medidos.'],
+  ['Especificação','Luminárias, ópticas, drivers e compatibilidade com o controle.','Saída → lista de luminárias alinhada ao desenho.'],
+  ['Cenas e teclados','Zonas, circuitos, cenas e distribuição dos teclados.','Saída → tabela de cenas pronta para programar.'],
+  ['Entrega','Executivo, memorial e reunião de entrega com a revenda.','Saída → um projeto único, do conceito à cena.']
+];
+const gal = [
+  {img:'cbt3d/estar_3d_noturna', c:'Residencial', w:'2025', t:'Residência CBT', s:'Projeto Completo', d:'Quatro pavilhões clássico-transicionais: uma camada visível de arandelas, pendentes e lustres e outra invisível, que revela formas sem mostrar a fonte.'},
+  {img:'p/apto-142', c:'Residencial', w:'São Paulo · 2025', t:'Apto 142', s:'Projeto Completo', d:'Alto padrão com cálculo de iluminância no DIALux para a área do piano: conforto visual e destaque arquitetônico.'},
+  {img:'p/emporio-bb', c:'Gastronomia', w:'São Paulo · 2025', t:'Empório BB', s:'Projeto Completo', d:'Café gourmet com linhas contínuas de luz e iluminação integrativa que valoriza a arquitetura e a experiência.'},
+  {img:'p/apto-mr', c:'Residencial', w:'São Paulo · 2024', t:'Apto MR', s:'Luminotécnico e cenas', d:'Na escada principal, acionamento gradual que acompanha o horário e a presença.'},
+  {img:'p/showroom-sp', c:'Showroom', w:'São Paulo · 2023', t:'Showroom AVGroup SP', s:'Luminotécnico e cenas', d:'Ambientes versáteis e imersivos que valorizam a arquitetura e os produtos expostos.'},
+  {img:'p/showroom-rj', c:'Showroom', w:'Rio de Janeiro · 2023', t:'Showroom AVGroup RJ', s:'Integrativa', d:'Cenas que simulam momentos do dia e variação de temperatura de cor, seguindo a luz circadiana.'},
+  {img:'p/la-querola', c:'Residencial', w:'Andorra · 2019', t:'La Querola d’Ordino', s:'Controle de iluminação', d:'Infraestrutura e controle de iluminação de uma residência de alto padrão, com acompanhamento em obra.'}
+];
+const svcs = [
+  {n:'Pré-estudo', w:'Revendas e integradores', t:'5 dias úteis', img:'svc-pre', cap:'Layout de luminárias · Residência em Ibiza', d:'Conceito, layout de luminárias, zonas e cenas para a revenda montar a proposta com segurança.', de:['Conceito de luz por ambiente','Zonas e circuitos','Cenas principais'], en:['Layout de luminárias','Mapa de zonas e cenas','Estimativa de controle para a proposta'], q:'Uma base segura para orçar antes de contratar o projeto completo.'},
+  {n:'Projeto Completo', w:'Revendas e arquitetos', t:'Prazo conforme o porte', img:'svc-completo', cap:'Cálculo de iluminância no DIALux · Apto 142', d:'Luminotécnico, executivo, tabela de cenas e teclados e memorial. Duas revisões incluídas.', de:['Hierarquia visual','Iluminância e uniformidade','Fachos e temperatura de cor'], en:['Estudo luminotécnico em DIALux','Executivo e memorial','Tabela de cenas e teclados'], q:'Tudo o que a revenda precisa para instalar e programar sem adivinhar a intenção.'},
+  {n:'Revisão Técnica', w:'Revendas, arquitetos e escritórios', t:'Pacote de horas', img:'svc-revisao', cap:'Planta de circuitos e cenas · Residência em Ibiza', d:'Revisão ou compatibilização de projeto de terceiros, antes da compra.', de:['Pontos de conflito','Compatibilidade luminária, driver e controle','Ajustes prioritários'], en:['Relatório de apontamentos','Planta marcada','Reunião de alinhamento'], q:'Mostra onde o resultado instalado tende a se afastar do desenho.'},
+  {n:'Integrativa', w:'Bem-estar e certificação', t:'Adicional ao Projeto Completo', img:'svc-integrativa', cap:'Cenas ao longo do dia · Showroom Rio de Janeiro', d:'Estudo de luz com métricas e cenas ao longo do dia: espectro, intensidade e tempo de exposição.', de:['Espectro e temperatura de cor','Intensidade por horário','Tempo de exposição'], en:['Métricas de luz por ambiente','Cenas ao longo do dia','Recomendações no memorial'], q:'Luz desenhada para quem vive o espaço, não só para o espaço.'}
+];
+const tl = [
+  ['2012','Brasil','Formação e primeiros projetos','Graduação e escritórios multidisciplinares de projetos residenciais e corporativos, com a luz como elemento de projeto.'],
+  ['2019','Andorra · Ibiza','Controle de iluminação na Europa','La Querola d’Ordino, Abejaruco e Can Pico: infraestrutura, controle de iluminação e acompanhamento em obra.'],
+  ['2021','São Paulo','Produto e formação técnica','Produto e treinamentos técnicos em controle de iluminação, acompanhando revendas e parceiros.'],
+  ['2023','SP · RJ','Showrooms imersivos','Estudos luminotécnicos e cenas para showrooms, com luz circadiana e demonstração técnica.'],
+  ['2024','São Paulo','Palestras e Apto MR','HausDecor na Exporevestir e Belas Artes para lighting designers. Projeto executivo e cenas do Apto MR.'],
+  ['2025','São Paulo','InLight25 e projetos autorais','Palestrante e organização do InLight25. Empório BB, Apto 142 e Residência CBT.'],
+  ['2027','LLUM Studio','Um estúdio','A trajetória reunida num estúdio de lighting design e controle de iluminação.']
+];
+const pr = [
+  ['Luz não é complemento.','Ela organiza o espaço, guia a percepção e afeta o bem-estar. Entra no projeto desde o início.'],
+  ['Critério antes de catálogo.','Uso, arquitetura e conforto definem a luz. A luminária vem depois.'],
+  ['Luz para o ser humano.','Espectro, intensidade, horário e tempo de exposição pensados para quem vive o espaço.'],
+  ['Cena junto com o layout.','Zonas, circuitos e teclados nascem com o desenho, não depois dele.'],
+  ['Clareza na entrega.','Quem instala e programa recebe tudo escrito. Nada fica para adivinhar.'],
+  ['Independência na escolha.','A LLUM não vende produto nem recebe comissão. A especificação serve ao projeto.'],
+  ['Dizer só o que o projeto sustenta.','Nenhuma promessa que o cálculo e a obra não confirmem.']
+];
+const mq1 = ['Lutron HomeWorks','RadioRA 3','Ketra','Lumaris','DIALux','Luz circadiana','Controle de iluminação','Iluminação integrativa'];
+const mq2 = ['HausDecor 2024','Belas Artes 2024','InLight25','Barcelona','Andorra','Ibiza','São Paulo','Rio de Janeiro'];
+
+/* hero slideshow */
+$('slides').innerHTML = slides.map((s,i)=>`<img src="img/${s[0]}.jpg" alt="" ${i?'loading="lazy"':''}>`).join('');
+$('prog').innerHTML = slides.map((s,i)=>`<button aria-label="Mostrar foto ${i+1}"></button>`).join('');
+const si = [...$('slides').children], pb = [...$('prog').children];
+let cur = -1, timer;
+const show = i => { cur = (i+slides.length)%slides.length; si.forEach((im,j)=>im.classList.toggle('on',j===cur)); pb.forEach((b,j)=>{b.classList.remove('on');void b.offsetWidth;b.classList.toggle('on',j===cur)}); $('cap').textContent = slides[cur][1]; clearTimeout(timer); timer = setTimeout(()=>show(cur+1),6000); };
+pb.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+show(0);
+
+$('fazl').innerHTML = faz.map((f,i)=>`<li class="rv d${i%4+1}"><small>0${i+1}</small><div><b>${f[0]}</b><span>${f[1]}</span></div></li>`).join('');
+$('spine').innerHTML = spine.map((s,i)=>`<li><small>0${i+1}</small><h3>${s[0]}</h3><p>${s[1]}</p><em>${s[2]}</em></li>`).join('');
+$('track').innerHTML = gal.map((g,i)=>`<article class="pc"><div class="im"><img src="img/${g.img}.jpg" alt="${g.t}" loading="lazy"><span>0${i+1} · ${g.c}</span></div><small>${g.c} · ${g.w}</small><h3>${g.t}</h3><em>${g.s}</em><p>${g.d}</p></article>`).join('');
+$('ct').textContent = String(gal.length).padStart(2,'0');
+$('tabs2').innerHTML = gal.map((g,i)=>`<button aria-label="Ir para ${g.t}"></button>`).join('');
+$('deep').innerHTML = svcs.map((s,i)=>`<article class="dv rv"><figure><img src="img/p/${s.img}.jpg" alt="${s.cap}" loading="lazy"><figcaption>${s.cap}</figcaption></figure><div><p class="ey" style="margin:0;color:var(--dim)">0${i+1} · ${s.w}</p><h3>${s.n}</h3><p class="d">${s.d}</p><div class="cols"><div><b>Define</b><ul>${s.de.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><b>Entrega</b><ul>${s.en.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><p class="q">${s.q}</p><p class="tt">${s.t}</p></div></article>`).join('');
+$('servico').innerHTML = svcs.map(s=>`<option>${s.n}</option>`).join('') + '<option>Ainda não sei</option>';
+$('tl').innerHTML = tl.map((t,i)=>`<li class="rv"><span class="y">${t[0]}</span><span class="w">${t[1]}</span><h3>${t[2]}</h3><p>${t[3]}</p></li>`).join('');
+$('pr').innerHTML = pr.map((p,i)=>`<li class="rv"><small>0${i+1}</small><b>${p[0]}</b><span>${p[1]}</span></li>`).join('');
+const mqh = a => (a.map(x=>`<span>${x}</span><i>·</i>`).join('')).repeat(2);
+$('mq1').innerHTML = mqh(mq1); $('mq2').innerHTML = mqh(mq2);
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+
+/* carousel */
+const tr = $('track'), cards = [...tr.children], tb = [...$('tabs2').children];
+const idx = () => Math.round(tr.scrollLeft / (cards[0].offsetWidth + 28));
+const upd = () => { const i = Math.min(idx(), cards.length-1); $('ci').textContent = String(i+1).padStart(2,'0'); tb.forEach((b,j)=>b.classList.toggle('on',j===i)); $('prev').disabled = tr.scrollLeft < 5; $('next').disabled = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 5; };
+const go = i => cards[Math.max(0,Math.min(cards.length-1,i))].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});
+$('prev').onclick = () => go(idx()-1); $('next').onclick = () => go(idx()+1);
+tb.forEach((b,i)=>b.onclick=()=>go(i));
+tr.addEventListener('scroll',upd,{passive:true});
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
+upd();
+
+/* scenes */
+const rooms = [
+  {n:'Jantar', t:'Sala de jantar', d:'Quatro cenas num teclado só, prontas para a revenda programar.', k:'jantar', s:[['Apagado','apagado'],['Principal','principal'],['Jantar','jantar'],['Noturna','noturna']]},
+  {n:'Estar', t:'Sala de estar', d:'Luz indireta no forro inclinado e destaque nas obras, do dia à noite.', k:'estar', s:[['Apagado','apagado'],['Principal','principal'],['Noturna','noturna']]},
+  {n:'Cozinha', t:'Front kitchen', d:'Luz de tarefa na bancada separada da luz de ambiente.', k:'front', s:[['Apagado','apagado'],['Principal','principal'],['Tarefa','tarefa'],['Noturna','noturna']]}
+];
+let room = rooms[0];
+rooms.forEach(r=>r.s.forEach(c=>{const p=new Image();p.src=`img/cbt3d/${r.k}_3d_${c[1]}.jpg`}));
+const setImg = (f,alt) => { const im=$('sc'); im.style.opacity=.15; setTimeout(()=>{im.src=f;im.alt=alt;im.style.opacity=1},250); };
+const drawScenes = (sel) => {
+  $('scn').innerHTML = room.s.map((c,i)=>`<button role="tab" aria-selected="${i===sel}" data-f="${c[1]}">${c[0]}</button>`).join('');
+  $('scn').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('scn').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));setImg(`img/cbt3d/${room.k}_3d_${b.dataset.f}.jpg`,`${room.t} da Residência CBT, cena ${b.textContent}`)}));
+};
+$('rooms').innerHTML = rooms.map((r,i)=>`<button role="tab" aria-selected="${i===0}">${r.n}</button>`).join('');
+$('rooms').querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{$('rooms').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));room=rooms[i];$('rt').textContent=room.t;$('rd').textContent=room.d;drawScenes(1);setImg(`img/cbt3d/${room.k}_3d_principal.jpg`,`${room.t} da Residência CBT, cena Principal`)}));
+drawScenes(1);
+
+/* problem labels */
+const fails = ['Intenção perdida','Driver incompatível','Cenas que ninguém usa','Retrabalho na obra','Orçamento estourado'];
+let fi = 0; setInterval(()=>{const f=$('fl');f.style.opacity=0;setTimeout(()=>{fi=(fi+1)%fails.length;f.textContent=fails[fi];f.style.opacity=1},600)},2800);
+
+/* menu */
+const menu = $('menu'), orb = $('orb');
+const setMenu = on => { menu.classList.toggle('on',on); orb.setAttribute('aria-expanded',on); document.body.style.overflow = on?'hidden':''; if(on) $('mclose').focus(); };
+orb.onclick = () => setMenu(true); $('mclose').onclick = () => setMenu(false);
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* reveal */
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* lab lights */
+const lab = $('cenas');
+const io3 = new IntersectionObserver(es=>es.forEach(e=>lab.classList.toggle('lit',e.isIntersecting)),{threshold:.3});
+io3.observe(lab);
+
+/* side dots + orb color */
+const secs = [...document.querySelectorAll('section[data-n]')];
+$('dots').innerHTML = secs.map(s=>`<a href="#${s.id}" aria-label="${s.dataset.n}"><span>${s.dataset.n}</span><i></i></a>`).join('');
+const dl = [...$('dots').children];
+const io2 = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=secs.indexOf(e.target);dl.forEach((d,j)=>d.classList.toggle('on',j===k));document.documentElement.style.setProperty('--orb',e.target.dataset.orb||'#f29a3d')}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io2.observe(s));
+
+/* spine progress + header */
+const sp = $('spine'), lis = [...sp.children], top = $('top');
+const onScroll = () => {
+  const r = sp.getBoundingClientRect(), mid = innerHeight*0.6;
+  const p = Math.max(0,Math.min(1,(mid - r.top)/r.height));
+  sp.style.setProperty('--p',(p*100)+'%');
+  lis.forEach(li=>li.classList.toggle('lit', li.getBoundingClientRect().top < mid));
+  top.classList.toggle('up', scrollY > 30);
+};
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+/* form */
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  const txt = `Olá, LLUM! Quero uma proposta.\nNome: ${v('nome')}\nEmpresa: ${v('empresa')}\nPerfil: ${v('perfil')}\nServiço: ${v('servico')}\nTipo: ${v('tipo')}\nÁrea: ${v('area')} m²\nControle: ${v('sistema')}\nProjeto: ${v('msg')}`;
+  $('ok').textContent = 'Abrindo o WhatsApp…';
+  location.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(txt);
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
